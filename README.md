@@ -1,8 +1,10 @@
 <div align="center">
-  <img src="./assets/logo.png" alt="tsroj logo" width="250" />
+  <img src="docs/images/brand/logo-256.png" alt="tsroj logo" width="128" height="128" />
 </div>
 
 # tsroj — Kurdish Solar Calendar
+
+![tsroj: the Kurdish calendar in TypeScript](docs/images/brand/social-preview.png)
 
 **tsroj** is a TypeScript library for the Kurdish **solar** calendar. Convert and format dates across **Kurdish solar**, **Gregorian**, **Persian (Jalali)**, and **Tabular Islamic** systems using only native JavaScript (`Date`, `Math`) — **zero runtime dependencies**.
 
@@ -51,6 +53,8 @@ const now = KurdishDateTime.now();
 console.log(now.strftime("%I:%M %p", { locale: "ckb" }));
 ```
 
+![A tsroj session: converting 17 December 2026 to the Kurdish, Persian and Islamic calendars](docs/images/terminal/quick-start.png)
+
 ## Locales & calendars
 
 Supported locale codes: `en`, `ckb` (Sorani), `kmr` (Kurmanji), `fa`, `ar`, `tr`.
@@ -67,6 +71,8 @@ Dialect aliases (`sdh`, `lki`, `zza`, `ku`, …) resolve to the nearest loaded b
 Locale data lives under `src/locales/<code>/common.json` with i18next-style variant groups (`names`, `short`, `min`).
 
 ## Formatting (`strftime`)
+
+![Formatting one date in English, Kurmanji and Sorani, and in all four calendars](docs/images/terminal/formats.png)
 
 ```typescript
 const kd = new KurdishDate(2726, 4, 5);
@@ -151,13 +157,15 @@ Deployed at **https://kanilabs.github.io/tsroj/**.
 
 <p align="center">
   <a href="https://kanilabs.github.io/tsroj/">
-    <img src="assets/demo-screenshot.png" alt="tsroj interactive demo — click to open live site" width="100%" />
+    <img src="docs/images/screenshots/demo.png" alt="tsroj interactive demo — click to open live site" width="100%" />
   </a>
 </p>
 
 <p align="center"><sub>To embed on your own site (after deploy), use:<br><code>&lt;iframe src="https://kanilabs.github.io/tsroj/" title="tsroj demo" width="100%" height="820" loading="lazy"&gt;&lt;/iframe&gt;</code></sub></p>
 
 ## Development
+
+The logo, screenshots, social preview and ads are in [docs/images](docs/images/README.md), with the script that makes them.
 
 ```bash
 npm run test    # Vitest

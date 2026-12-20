@@ -120,3 +120,6 @@ dist
 *.njsproj
 *.sln
 *.sw?
+
+# Marketing render output (scripts/marketing/render.py)
+/build/
