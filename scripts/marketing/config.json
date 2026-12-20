@@ -11,9 +11,9 @@
   "foot": "Part of <b>Roj</b> · github.com/kanilabs/tsroj",
   "hero_session": "quick-start",
   "sessions": [
-    {"id": "quick-start", "title": "node — tsroj",
+    {"id": "quick-start", "title": "node · tsroj",
      "commands": [{"run": ["node", "scripts/marketing/session.mjs", "quick-start"]}]},
-    {"id": "formats", "title": "node — tsroj",
+    {"id": "formats", "title": "node · tsroj",
      "commands": [{"run": ["node", "scripts/marketing/session.mjs", "formats"]}]}
   ]
 }

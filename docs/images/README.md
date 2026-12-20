@@ -4,11 +4,11 @@ Every image of tsroj in one place. roj, tsroj and pyroj share one logo and one l
 
 | Folder | What is in it | Sizes |
 | --- | --- | --- |
-| [brand/](brand/) | The logo (`logo.svg`, and `logo-16.png` to `logo-1024.png`) and `social-preview.png`, the GitHub social preview and README hero | logo 16–1024 px square, preview 1280×640 |
+| [brand/](brand/) | The logo (`logo.svg`, and `logo-16.png` to `logo-1024.png`) and `social-preview.png`, the GitHub social preview and README hero | logo 16 to 1024 px square, preview 1280x640 |
 | [terminal/](terminal/) | Real terminal output, used in the README and guides | 1400 px wide |
-| [marketing/](marketing/) | `terminal.png`: the pitch beside a live session, for websites and posts | 1600×1000 |
-| [ads/](ads/) | Social media ads | 1080×1080 (feed), 1080×1350 (portrait), 1080×1920 (story), 1200×675 (X and link cards) |
-| [screenshots/](screenshots/) | The live demo at kanilabs.github.io/tsroj: `demo.png` (desktop) and `demo-mobile.png` (phone, 2× pixels) | 1440×1024, 390×844 @2x |
+| [marketing/](marketing/) | `terminal.png`: the pitch beside a live session, for websites and posts | 1600x1000 |
+| [ads/](ads/) | Social media ads | 1080x1080 (feed), 1080x1350 (portrait), 1080x1920 (story), 1200x675 (X and link cards) |
+| [screenshots/](screenshots/) | The live demo at kanilabs.github.io/tsroj: `demo.png` (desktop) and `demo-mobile.png` (phone, 2x pixels) | 1440x1024, 390x844 @2x |
 ## Logo use
 
 - Use the logo as it is: no recolouring, stretching or added effects. The master is `brand/logo.svg`; use the PNG nearest the size you need.

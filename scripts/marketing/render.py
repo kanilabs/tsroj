@@ -27,7 +27,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = next(p for p in HERE.parents if (p / ".git").exists() or (p / "README.md").exists())
 IMAGES = ROOT / "docs" / "images"
-BUILD = ROOT / "build" / "marketing"  # the pages are staged here, beside data.js
+BUILD = ROOT / "build" / "images"  # the pages are staged here, beside data.js
 
 LINE = 26  # terminal line height in px, matches style.css
 TERM_CHROME = 42 + 2 * 22  # title bar and padding of the terminal window
@@ -73,6 +73,7 @@ def run_session(session: dict) -> dict:
     text = "\n\n".join(parts)
     lines = text.count("\n") + 1
     return {
+        "shot": session.get("terminal", True),
         "id": session["id"],
         "title": session.get("title", "Terminal"),
         "html": text,
@@ -156,6 +157,8 @@ def main() -> None:
                 )
         if args.only in (None, "terminal") and out["terminal"]:
             for s in sessions:
+                if not s["shot"]:  # used only inside the ads and banner
+                    continue
                 height = TERM_CHROME + s["lines"] * LINE + 2 * 40
                 page = IMAGES / out["terminal"] / f"{s['id']}.png"
                 shoot(browser, profile, "terminal.html", f"s={s['id']}", f"1400x{height}", page)
