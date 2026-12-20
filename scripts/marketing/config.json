@@ -1,0 +1,19 @@
+{
+  "name": "tsroj",
+  "title": "tsroj",
+  "alt": "TypeScript",
+  "logo": "docs/images/brand/logo-512.png",
+  "logo_dir": "docs/images/brand",
+  "tagline": "The Kurdish calendar, <em>in TypeScript.</em>",
+  "sub": "Convert and format Kurdish solar, Gregorian, Persian and Islamic dates. Zero dependencies. The engine inside Roj.",
+  "chips": ["Kurdish", "Gregorian", "Persian", "Islamic"],
+  "install": "npm i @0xdolan/tsroj",
+  "foot": "Part of <b>Roj</b> · github.com/kanilabs/tsroj",
+  "hero_session": "quick-start",
+  "sessions": [
+    {"id": "quick-start", "title": "node · tsroj",
+     "commands": [{"run": ["node", "scripts/marketing/session.mjs", "quick-start"]}]},
+    {"id": "formats", "title": "node · tsroj",
+     "commands": [{"run": ["node", "scripts/marketing/session.mjs", "formats"]}]}
+  ]
+}
