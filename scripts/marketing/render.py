@@ -7,6 +7,7 @@ its ANSI colours become HTML, and headless Chrome takes the pictures from
 the templates in this folder. Your own Chrome profile is never touched.
 
 Usage: python3 scripts/marketing/render.py [--only terminal|brand|marketing|ads]
+Outputs go under docs/images; config.json "outputs" can move or skip them.
 Needs: Python 3.10+, Google Chrome or Chromium.
 """
 
@@ -24,9 +25,9 @@ import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent.parent
+ROOT = next(p for p in HERE.parents if (p / ".git").exists() or (p / "README.md").exists())
 IMAGES = ROOT / "docs" / "images"
-BUILD = ROOT / "build" / "marketing"
+BUILD = ROOT / "build" / "marketing"  # the pages are staged here, beside data.js
 
 LINE = 26  # terminal line height in px, matches style.css
 TERM_CHROME = 42 + 2 * 22  # title bar and padding of the terminal window
@@ -103,7 +104,7 @@ def shoot(browser: str, profile: str, page: str, query: str, size: str, out: Pat
             f"--window-size={w},{h}",
             "--virtual-time-budget=4000",
             f"--screenshot={out}",
-            f"file://{HERE / page}?{query}",
+            f"file://{BUILD / page}?{query}",
         ],
         check=True,
         capture_output=True,
@@ -117,11 +118,25 @@ def main() -> None:
     args = ap.parse_args()
     cfg = json.loads((HERE / "config.json").read_text(encoding="utf-8"))
 
+    out = {
+        "social_preview": "brand/social-preview.png",
+        "terminal": "terminal",
+        "marketing": "marketing/terminal.png",
+        "ads": "ads",
+        **cfg.get("outputs", {}),
+    }
+
     sessions = [run_session(s) for s in cfg["sessions"]]
-    BUILD.mkdir(parents=True, exist_ok=True)
+    if BUILD.exists():
+        shutil.rmtree(BUILD)
+    BUILD.mkdir(parents=True)
+    for f in HERE.iterdir():
+        if f.suffix in (".html", ".css", ".js"):
+            shutil.copy2(f, BUILD / f.name)
+    shutil.copytree(ROOT / cfg.get("fonts", HERE.relative_to(ROOT) / "fonts"), BUILD / "fonts")
     data = {k: v for k, v in cfg.items() if k != "sessions"}
     data["sessions"] = {s["id"]: s for s in sessions}
-    data["logo"] = os.path.relpath(ROOT / cfg["logo"], HERE)
+    data["logo"] = (ROOT / cfg["logo"]).as_uri()
     (BUILD / "data.js").write_text(
         "window.DATA = " + json.dumps(data, ensure_ascii=False) + ";\n", encoding="utf-8"
     )
@@ -132,40 +147,24 @@ def main() -> None:
             src = ROOT / cfg["logo_dir"]
             dest = IMAGES / "brand"
             dest.mkdir(parents=True, exist_ok=True)
-            for f in sorted(src.glob("logo*.*")):
+            for f in [src / "logo.svg", *sorted(src.glob("logo-*.png"))]:
                 if f.resolve() != (dest / f.name).resolve():
                     shutil.copy2(f, dest / f.name)
-            shoot(browser, profile, "banner.html", "", "1280x640", dest / "social-preview.png")
-        if args.only in (None, "terminal"):
+            if out["social_preview"]:
+                shoot(
+                    browser, profile, "banner.html", "", "1280x640", IMAGES / out["social_preview"]
+                )
+        if args.only in (None, "terminal") and out["terminal"]:
             for s in sessions:
                 height = TERM_CHROME + s["lines"] * LINE + 2 * 40
-                shoot(
-                    browser,
-                    profile,
-                    "terminal.html",
-                    f"s={s['id']}",
-                    f"1400x{height}",
-                    IMAGES / "terminal" / f"{s['id']}.png",
-                )
-        if args.only in (None, "marketing"):
-            shoot(
-                browser,
-                profile,
-                "hero.html",
-                "",
-                "1600x1000",
-                IMAGES / "marketing" / "terminal.png",
-            )
-        if args.only in (None, "ads"):
+                page = IMAGES / out["terminal"] / f"{s['id']}.png"
+                shoot(browser, profile, "terminal.html", f"s={s['id']}", f"1400x{height}", page)
+        if args.only in (None, "marketing") and out["marketing"]:
+            shoot(browser, profile, "hero.html", "", "1600x1000", IMAGES / out["marketing"])
+        if args.only in (None, "ads") and out["ads"]:
             for size in AD_SIZES:
-                shoot(
-                    browser,
-                    profile,
-                    "ad.html",
-                    f"size={size}",
-                    size,
-                    IMAGES / "ads" / f"{cfg['name']}-{size}.png",
-                )
+                page = IMAGES / out["ads"] / f"{cfg['name']}-{size}.png"
+                shoot(browser, profile, "ad.html", f"size={size}", size, page)
 
 
 if __name__ == "__main__":
