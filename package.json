@@ -1,6 +1,6 @@
 {
   "name": "@0xdolan/tsroj",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "The definitive TypeScript library for the Kurdish solar calendar.",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
@@ -29,7 +29,7 @@
   "bugs": {
     "url": "https://github.com/kanilabs/tsroj/issues"
   },
-  "homepage": "https://github.com/kanilabs/tsroj#readme",
+  "homepage": "https://kanilabs.github.io/tsroj/",
   "keywords": [
     "kurdish",
     "calendar",

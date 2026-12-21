@@ -1,15 +1,15 @@
 <div align="center">
-  <img src="docs/images/brand/logo-256.png" alt="tsroj logo" width="128" height="128" />
+  <img src="https://raw.githubusercontent.com/kanilabs/tsroj/main/docs/images/brand/logo-256.png" alt="tsroj logo" width="128" height="128" />
 </div>
 
 # tsroj — Kurdish Solar Calendar
 
-![tsroj: the Kurdish calendar in TypeScript](docs/images/brand/social-preview.png)
+![tsroj: the Kurdish calendar in TypeScript](https://raw.githubusercontent.com/kanilabs/tsroj/main/docs/images/brand/social-preview.png)
 
 **tsroj** is a TypeScript library for the Kurdish **solar** calendar. Convert and format dates across **Kurdish solar**, **Gregorian**, **Persian (Jalali)**, and **Tabular Islamic** systems using only native JavaScript (`Date`, `Math`) — **zero runtime dependencies**.
 
 [![npm version](https://img.shields.io/npm/v/@0xdolan/tsroj)](https://www.npmjs.com/package/@0xdolan/tsroj)
-[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
+[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](https://github.com/kanilabs/tsroj/blob/main/LICENSE)
 
 - **Package**: [@0xdolan/tsroj on npm](https://www.npmjs.com/package/@0xdolan/tsroj)
 - **Repository**: [github.com/kanilabs/tsroj](https://github.com/kanilabs/tsroj)
@@ -53,7 +53,7 @@ const now = KurdishDateTime.now();
 console.log(now.strftime("%I:%M %p", { locale: "ckb" }));
 ```
 
-![A tsroj session: converting 17 December 2026 to the Kurdish, Persian and Islamic calendars](docs/images/terminal/quick-start.png)
+![A tsroj session: converting 17 December 2026 to the Kurdish, Persian and Islamic calendars](https://raw.githubusercontent.com/kanilabs/tsroj/main/docs/images/terminal/quick-start.png)
 
 ## Locales & calendars
 
@@ -72,7 +72,7 @@ Locale data lives under `src/locales/<code>/common.json` with i18next-style vari
 
 ## Formatting (`strftime`)
 
-![Formatting one date in English, Kurmanji and Sorani, and in all four calendars](docs/images/terminal/formats.png)
+![Formatting one date in English, Kurmanji and Sorani, and in all four calendars](https://raw.githubusercontent.com/kanilabs/tsroj/main/docs/images/terminal/formats.png)
 
 ```typescript
 const kd = new KurdishDate(2726, 4, 5);
@@ -157,7 +157,7 @@ Deployed at **https://kanilabs.github.io/tsroj/**.
 
 <p align="center">
   <a href="https://kanilabs.github.io/tsroj/">
-    <img src="docs/images/screenshots/demo.png" alt="tsroj interactive demo — click to open live site" width="100%" />
+    <img src="https://raw.githubusercontent.com/kanilabs/tsroj/main/docs/images/screenshots/demo.png" alt="tsroj interactive demo — click to open live site" width="100%" />
   </a>
 </p>
 
@@ -165,7 +165,7 @@ Deployed at **https://kanilabs.github.io/tsroj/**.
 
 ## Development
 
-The logo, screenshots, social preview and ads are in [docs/images](docs/images/README.md), with the script that makes them.
+The logo, screenshots, social preview and ads are in [docs/images](https://github.com/kanilabs/tsroj/blob/main/docs/images/README.md), with the script that makes them.
 
 ```bash
 npm run test    # Vitest
@@ -177,8 +177,8 @@ Branch flow: `feature/*` → `develop` → `main`.
 
 ## Security
 
-Static locale JSON only — no `eval()`, no prototype pollution vectors. See [SECURITY.md](SECURITY.md).
+Static locale JSON only — no `eval()`, no prototype pollution vectors. See [SECURITY.md](https://github.com/kanilabs/tsroj/blob/main/SECURITY.md).
 
 ## License
 
-[GPL-3.0](LICENSE)
+[GPL-3.0](https://github.com/kanilabs/tsroj/blob/main/LICENSE)
